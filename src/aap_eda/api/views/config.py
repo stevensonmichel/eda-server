@@ -13,7 +13,7 @@
 #  limitations under the License.
 
 from django.conf import settings
-from drf_spectacular.utils import OpenApiResponse, extend_schema
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
@@ -26,15 +26,7 @@ from aap_eda.utils import get_package_version
 class ConfigView(APIView):
     permission_classes = [IsAuthenticated]
 
-    @extend_schema(
-        description="Get the current configuration info of EDA.",
-        responses={
-            status.HTTP_200_OK: OpenApiResponse(
-                ConfigSerializer,
-                description=("Return the current configuration info of EDA."),
-            )
-        },
-    )
+    @extend_schema(exclude=True)
     def get(self, request):
         data = {
             "time_zone": settings.TIME_ZONE,
