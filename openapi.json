@@ -1254,33 +1254,6 @@
         "x-ai-description": "Refresh Refresh websocket access token"
       }
     },
-    "/config/": {
-      "get": {
-        "operationId": "config_retrieve",
-        "description": "Get the current configuration info of EDA.",
-        "tags": [
-          "config"
-        ],
-        "security": [
-          {
-            "EDAJWTAuthentication": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Config"
-                }
-              }
-            },
-            "description": "Return the current configuration info of EDA."
-          }
-        },
-        "x-ai-description": "Retrieve single config"
-      }
-    },
     "/credential-input-sources/": {
       "get": {
         "operationId": "credential_input_sources_list",
@@ -7519,26 +7492,6 @@
         "required": [
           "deleted",
           "missing"
-        ]
-      },
-      "Config": {
-        "type": "object",
-        "description": "Serializer for ConfigView response.",
-        "properties": {
-          "time_zone": {
-            "type": "string"
-          },
-          "version": {
-            "type": "string"
-          },
-          "deployment_type": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "deployment_type",
-          "time_zone",
-          "version"
         ]
       },
       "CredentialInputSource": {
